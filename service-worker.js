@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aed-trainer-v6';
+const CACHE_NAME = 'aed-trainer-v7';
 const ASSETS = [
   './',
   './index.html',
