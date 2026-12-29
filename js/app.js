@@ -8,7 +8,7 @@
   if (!speechSupported) {
     voiceHint.textContent = 'Your browser doesn\'t support spoken prompts here — on-screen captions will guide you instead.';
   } else {
-    voiceHint.textContent = 'Turn your volume up — this simulator speaks its instructions out loud, just like a real AED.';
+    voiceHint.textContent = 'Turn your volume up — this simulator speaks its instructions out loud, just like a real defib.';
   }
 
   let preferredVoice = null;
@@ -65,7 +65,7 @@
 
   function normaliseKey(text) { return text.replace(/\s+/g, ' ').trim(); }
   function cleanCaption(text) {
-    return text.replace(/C\. P\. R\./g, 'CPR').replace(/A\. E\. D\./g, 'AED');
+    return text.replace(/C\. P\. R\./g, 'CPR').replace(/^A\. E\. D\./, 'Defib').replace(/A\. E\. D\./g, 'defib');
   }
   function clipIsPlaying() {
     return clipText !== null && !clipPlayer.paused && !clipPlayer.ended;
@@ -267,7 +267,7 @@ const btnMainMenu = document.getElementById('btn-main-menu');
   let scenarioMode = 'random';
   let rescuerMode = 'single';
   let cycles = 0;
-  let aedArrived = false; // AED is not yet on scene when a scenario starts — CPR begins first
+  let aedArrived = false; // defib is not yet on scene when a scenario starts — CPR begins first
   let trainingMode = 'sixty-second';
   let introStep = 0;
   const BREATHS_SECONDS = 5; // time given for 2 rescue breaths before compressions resume
@@ -301,8 +301,8 @@ const btnMainMenu = document.getElementById('btn-main-menu');
     showPanel('off');
     if (panelOffLabelEl) panelOffLabelEl.textContent = 'Device is off';
     btnPower.classList.remove('active');
-    btnPower.disabled = true; // re-enabled once the AED arrives on scene
-    controlsHint.textContent = 'AED not yet on scene';
+    btnPower.disabled = true; // re-enabled once the defib arrives on scene
+    controlsHint.textContent = 'Defib not yet on scene';
     btnShock.disabled = true;
     chargeBarFill.style.width = '0%';
     cprCountEl.textContent = '0';
@@ -333,8 +333,8 @@ function selectPatientForRescue() {
     : 'images/adult-chest.png';
 
   image.alt = isFemale
-    ? 'Adult female chest illustration for AED pad-placement practice'
-    : 'Adult male chest illustration for AED pad-placement practice';
+    ? 'Adult female chest illustration for defib pad-placement practice'
+    : 'Adult male chest illustration for defib pad-placement practice';
 
   if (container) {
     container.dataset.patient = isFemale ? 'female' : 'male';
@@ -465,7 +465,7 @@ function renderIntroStep() {
     document.getElementById('end-eyebrow').textContent = finished ? 'SCENARIO COMPLETE' : 'SESSION ENDED';
     document.getElementById('end-title').textContent = finished ? 'Well done' : 'Session ended';
     document.getElementById('end-summary').textContent = finished
-      ? 'You practised the full rescue: checks, calling 999, CPR and using the AED until the ambulance crew took over.'
+      ? 'You practised the full rescue: checks, calling 999, CPR and using the defib until the ambulance crew took over.'
       : 'You can pick up where you left off any time. The full rescue takes about 4 minutes.';
     if (finished && sessionElapsed > 0) {
       endTimeEl.textContent = 'You completed the rescue in ' + formatTime(sessionElapsed) + '.';
@@ -479,15 +479,15 @@ function renderIntroStep() {
   }
 
   /* ---------- Share with family ---------- */
-  const SHARE_URL = 'https://kjpt05.github.io/AED-SIM/';
-  const SHARE_TEXT = 'Can you spare 4 minutes? Practise CPR and using a defibrillator with me on AED Trainer. #ResusReady';
+  const SHARE_URL = 'https://defibtrainer.co.uk/AED-SIM/';
+  const SHARE_TEXT = 'Can you spare 4 minutes? Practise CPR and using a defibrillator with me on Defib Trainer. #ResusReady';
   const shareFeedbackEl = document.getElementById('share-feedback');
 
   document.getElementById('btn-share').addEventListener('click', async () => {
     shareFeedbackEl.textContent = '';
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'AED Trainer', text: SHARE_TEXT, url: SHARE_URL });
+        await navigator.share({ title: 'Defib Trainer', text: SHARE_TEXT, url: SHARE_URL });
         return;
       } catch (err) {
         if (err && err.name === 'AbortError') return; // user closed the share sheet
@@ -502,7 +502,7 @@ function renderIntroStep() {
   });
 
   /* ---------- Yearly reminder (calendar event, repeats every year) ---------- */
-  const REMINDER_TITLE = 'Refresh my CPR skills (AED Trainer)';
+  const REMINDER_TITLE = 'Refresh my CPR skills (Defib Trainer)';
   const REMINDER_DETAILS = 'Take 4 minutes to practise CPR and using a defibrillator: ' + SHARE_URL;
 
   function reminderDates() {
@@ -530,7 +530,7 @@ function renderIntroStep() {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//AED Trainer//EN',
+      'PRODID:-//Defib Trainer//EN',
       'BEGIN:VEVENT',
       'UID:aed-trainer-' + Date.now() + '@kjpt05.github.io',
       'DTSTAMP:' + stamp,
@@ -688,7 +688,7 @@ function powerOn() {
 
   deviceOn = true;
   btnPower.classList.add('active');
-  controlsHint.textContent = 'AED is on — follow the instructions';
+  controlsHint.textContent = 'Defib is on — follow the instructions';
   setLight(lightPower, 'on');
   showPanel('poweron');
 
@@ -723,7 +723,7 @@ btnClearCorrect.addEventListener('click', () => {
 btnClearContinue.addEventListener('click', () => {
   if (clearFeedbackEl) {
     clearFeedbackEl.textContent =
-      'Stop CPR for AED analysis. Make sure nobody is touching the person, then say: “Stand clear!”';
+      'Stop CPR for defib analysis. Make sure nobody is touching the person, then say: “Stand clear!”';
   }
 
   speak(
@@ -936,7 +936,7 @@ speak(
   if (cprTimerLabelEl) {
     cprTimerLabelEl.textContent = aedArrived
       ? 'until ambulance arrives'
-      : 'until AED arrives';
+      : 'until the defib arrives';
   }
 
   showBreathsPhase(false);
@@ -993,14 +993,14 @@ function aedHasArrived() {
   showPanel('off');
 
   if (panelOffLabelEl) {
-    panelOffLabelEl.textContent = 'AED has arrived — switch it on';
+    panelOffLabelEl.textContent = 'Defib has arrived — switch it on';
   }
 
   btnPower.disabled = false;
-  controlsHint.textContent = 'Switch the AED on';
+  controlsHint.textContent = 'Switch the defib on';
 
   captionBarText.textContent =
-    'The AED has arrived. Keep CPR going while it is switched on and the pads are prepared.';
+    'The defib has arrived. Keep CPR going while it is switched on and the pads are prepared.';
 
   speak(
     'The A. E. D. has arrived. Keep C. P. R. going while it is switched on and the pads are prepared. Switch the A. E. D. on now.',

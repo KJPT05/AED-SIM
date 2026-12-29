@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>AED Trainer - Practice CPR &amp; Defibrillator Use</title>
-<meta name="description" content="A free interactive simulator that mimics a public-access defibrillator (AED) so anyone can practise CPR and learn how an AED talks you through saving a life. Training use only." />
+<title>Defib Trainer - Practice CPR &amp; Defibrillator Use</title>
+<meta name="description" content="A free interactive simulator that mimics a public-access defibrillator (AED) so anyone can practise CPR and learn how a defib talks you through saving a life. Training use only." />
 <meta name="theme-color" content="#12181a" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="AED Trainer" />
+<meta name="apple-mobile-web-app-title" content="Defib Trainer" />
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -27,7 +27,7 @@
 <header class="site-header">
   <div class="brand">
     <img src="icons/icon-192.png" alt="" width="28" height="28" class="brand-mark" />
-    <span class="brand-name">AED Trainer</span>
+    <span class="brand-name">Defib Trainer</span>
   </div>
 </header>
 
@@ -40,10 +40,10 @@
   <!-- ============ HOME SCREEN ============ -->
   <section id="screen-home" class="screen screen-home" aria-hidden="false">
     <p class="home-eyebrow">ADULT BASIC LIFE SUPPORT</p>
-   <h1 class="page-title">CPR + AED practice</h1>
+   <h1 class="page-title">CPR + defib practice</h1>
     <p class="lede">
   Practise the first actions for an unresponsive adult who is not breathing normally.
-  Follow the prompts and use the AED as soon as it arrives.
+  Follow the prompts and use the defib as soon as it arrives.
 </p>
 
 <button id="btn-start" class="btn btn-primary btn-lg home-start-button" data-testid="button-start-training">
@@ -60,7 +60,7 @@
     <li>If the person is unresponsive, call 112/999 immediately</li>
     <li>While the call connects, check whether they are breathing normally</li>
     <li>If breathing is abnormal, absent or you are unsure, start CPR</li>
-    <li>When the AED arrives, switch it on and follow its voice prompts</li>
+    <li>When the defib arrives, switch it on and follow its voice prompts</li>
     <li>Attach the pads where shown, stand clear for analysis, then restart CPR immediately</li>
   </ol>
 </details>
@@ -69,8 +69,8 @@
   <summary class="card-title">Options</summary>
 
   <div class="options-group">
-    <h2 class="card-title">AED outcome</h2>
-    <p class="card-hint">Choose what the AED will advise during rhythm analysis.</p>
+    <h2 class="card-title">Defib outcome</h2>
+    <p class="card-hint">Choose what the defib will advise during rhythm analysis.</p>
 
     <fieldset class="scenario-picker">
       <legend class="sr-only">Choose a training scenario</legend>
@@ -111,7 +111,7 @@
 <section class="challenge-card" id="challenge-card" aria-labelledby="challenge-title" data-testid="card-challenge">
   <p class="challenge-eyebrow">FAMILY CPR CHALLENGE</p>
   <h2 class="challenge-title" id="challenge-title">Together, let’s teach 500 family members CPR by Restart a Heart Day</h2>
-<p class="card-hint">Teach someone in your family CPR and how to use an AED. Every person taught counts towards our shared target of 500.</p>
+<p class="card-hint">Teach someone in your family CPR and how to use a defib. Every person taught counts towards our shared target of 500.</p>
   <p class="challenge-count"><span class="challenge-total" data-challenge-total data-testid="text-challenge-total">–</span> <span class="challenge-of">of 500 taught so far</span></p>
   <div class="challenge-bar" role="progressbar" aria-label="Family CPR Challenge progress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" data-challenge-bar><span></span></div>
   <p class="challenge-meta" data-challenge-days data-testid="text-challenge-days">Deadline: 16 October 2027</p>
@@ -211,7 +211,7 @@
     <div class="device-brand-block">
 
         <div class="device-brand-label">
-            AED TRAINER
+            DEFIB TRAINER
         </div>
 
 <div class="device-model">
@@ -253,8 +253,8 @@
 
         <!-- POWER ON -->
         <div class="panel" id="panel-poweron" data-panel="poweron" hidden>
-          <p class="status-code" id="poweron-status-code">AED ON</p>
-          <p class="caption-text" id="caption-poweron">Continue CPR while the AED sets up.</p>
+          <p class="status-code" id="poweron-status-code">DEFIB ON</p>
+          <p class="caption-text" id="caption-poweron">Continue CPR while the defib sets up.</p>
         </div>
 
         <!-- PADS -->
@@ -264,7 +264,7 @@
            <img
   id="patient-chest-image"
   src="images/adult-chest.png"
-  alt="Adult chest illustration for AED pad-placement practice"
+  alt="Adult chest illustration for defib pad-placement practice"
   class="chest-photo"
 >
             <span class="aed-pad pad-a" aria-hidden="true">1</span>
@@ -275,14 +275,14 @@
         </div>
                 <!-- STAND CLEAR CHALLENGE -->
         <div class="panel panel-clear" id="panel-clear" data-panel="clear" hidden>
-          <p class="status-code status-code-warn">AED READY TO ANALYSE</p>
+          <p class="status-code status-code-warn">DEFIB READY TO ANALYSE</p>
 
           <div class="clear-symbol" aria-hidden="true">✋</div>
 
           <p class="clear-title">STAND CLEAR</p>
 
           <p class="caption-text">
-            Nobody should touch the person while the AED checks the heart rhythm.
+            Nobody should touch the person while the defib checks the heart rhythm.
           </p>
 
           <p class="clear-question">What do you say?</p>
@@ -367,7 +367,7 @@
               </div>
               <div class="readout-block">
                 <span class="readout-value" id="cpr-timer">2:00</span>
-                <span class="readout-label" id="cpr-timer-label">until AED arrives</span>
+                <span class="readout-label" id="cpr-timer-label">until the defib arrives</span>
               </div>
             </div>
           </div>
@@ -408,7 +408,7 @@
   <section id="screen-end" class="screen screen-end" aria-hidden="true">
     <p class="home-eyebrow" id="end-eyebrow">SCENARIO COMPLETE</p>
     <h1 class="page-title" id="end-title">Well done</h1>
-    <p class="lede" id="end-summary">You practised the full AED sequence. Great work, the more familiar this feels, the more useful you'll be in a real emergency.</p>
+    <p class="lede" id="end-summary">You practised the full defib sequence. Great work, the more familiar this feels, the more useful you'll be in a real emergency.</p>
     <p class="end-time" id="end-time" data-testid="text-end-time" hidden></p>
 
     <div class="end-card">
@@ -420,7 +420,7 @@
   <div
     class="challenge-share-buttons"
     role="group"
-    aria-label="Share AED Trainer with family"
+    aria-label="Share Defib Trainer with family"
   >
     <a
       class="btn btn-secondary"
@@ -478,13 +478,13 @@
   <p>
     In a real emergency, call your local emergency number.
 In the UK, call <strong>112/999</strong>.
-    This tool follows the general public-access AED sequence described
+    This tool follows the general public-access defib sequence described
     by the
     <a href="https://www.resus.org.uk/"
        target="_blank"
        rel="noopener">Resuscitation Council UK</a>
     guidelines and is for familiarisation and practice only, it is
-    not a substitute for an accredited CPR/AED course.
+    not a substitute for an accredited CPR and defib course.
   </p>
 <p class="emergency-number-note">
   Voice prompts use the UK emergency number, 999.
@@ -857,20 +857,20 @@ In the UK, call <strong>112/999</strong>.
     </p>
 
     <p>
-      It supports CPR and AED practice but does not replace
+      It supports CPR and defib practice but does not replace
       practical CPR training.
     </p>
 
     <p>
       In a real emergency, call 112/999 and follow the ambulance
-      call handler’s instructions and the real AED’s voice prompts.
+      call handler’s instructions and the real defib’s voice prompts.
     </p>
   </div>
 
   <label class="safety-check" for="safety-acknowledge">
     <input type="checkbox" id="safety-acknowledge">
     <span>
-      I understand this is a training simulator, not a real AED
+      I understand this is a training simulator, not a real defib
       or a replacement for practical CPR training.
     </span>
   </label>
